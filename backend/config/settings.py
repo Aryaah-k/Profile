@@ -36,8 +36,6 @@ if not DEBUG and not CLOUDINARY_URL:
 # Applications
 # ---------------------------------------------------------------------------
 INSTALLED_APPS = [
-    # cloudinary_storage must come before staticfiles (django-cloudinary-storage docs)
-    *(["cloudinary_storage"] if CLOUDINARY_URL else []),
     "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",
