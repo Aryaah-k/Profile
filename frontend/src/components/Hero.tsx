@@ -47,7 +47,7 @@ export function Hero({ profile }: { profile: Profile }) {
   return (
     <section
       aria-label="Introduction"
-      className="relative overflow-hidden border-b-2 border-[var(--border)]"
+      className="relative overflow-hidden border-b-2 border-border"
     >
       <DotGrid />
 
@@ -68,13 +68,13 @@ export function Hero({ profile }: { profile: Profile }) {
               </span>
               <span
                 aria-hidden="true"
-                className="absolute bottom-1 left-0 h-[0.45em] w-full bg-[var(--accent)]"
+                className="absolute bottom-1 left-0 h-[0.45em] w-full bg-accent"
               />
             </span>
           </h1>
 
-          <p className="mt-8 max-w-2xl text-base text-[var(--muted)] sm:text-lg">
-            Hi, I&apos;m <span className="font-bold text-[var(--ink)]">{profile.name}</span>.{" "}
+          <p className="mt-8 max-w-2xl text-base text-muted sm:text-lg">
+            Hi, I&apos;m <span className="font-bold text-ink">{profile.name}</span>.{" "}
             {profile.headline}
           </p>
 
@@ -87,7 +87,7 @@ export function Hero({ profile }: { profile: Profile }) {
             </Link>
           </div>
 
-          <ul className="mt-10 flex flex-wrap gap-6 font-mono text-xs tracking-wider text-[var(--muted)] uppercase">
+          <ul className="mt-10 flex flex-wrap gap-6 font-mono text-xs tracking-wider text-muted uppercase">
             {profile.github_url && (
               <li>
                 <a className={socialLinkClass} href={profile.github_url} target="_blank" rel="noopener noreferrer">
@@ -125,11 +125,11 @@ export function Hero({ profile }: { profile: Profile }) {
           {/* Offset backing card */}
           <div
             aria-hidden="true"
-            className="absolute -right-3 top-2 -z-10 h-full w-full -rotate-2 border-2 border-[var(--border)] bg-[var(--accent-2)]"
+            className="absolute -right-3 top-2 -z-10 h-full w-full -rotate-2 border-2 border-border bg-accent-2"
           />
 
           <div className="polaroid brutal-card p-4 pb-6">
-            <div className="relative aspect-[4/5] overflow-hidden border-2 border-[var(--border)] bg-[var(--bg)]">
+            <div className="relative aspect-4/5 overflow-hidden border-2 border-border bg-bg">
               {photoSrc ? (
                 <Image
                   src={photoSrc}
@@ -144,12 +144,12 @@ export function Hero({ profile }: { profile: Profile }) {
                 <div className="flex h-full w-full flex-col items-center justify-center gap-4 bg-[linear-gradient(135deg,var(--bg)_0%,var(--bg-alt)_100%)] p-8 text-center">
                   <div
                     aria-hidden="true"
-                    className="flex h-28 w-28 items-center justify-center rounded-full border-2 border-[var(--border)] bg-[var(--accent)] font-display text-4xl text-[#141414]"
+                    className="flex h-28 w-28 items-center justify-center rounded-full border-2 border-border bg-accent font-display text-4xl text-[#141414]"
                   >
                     {initialsOf(profile.name)}
                   </div>
-                  <p className="font-mono text-xs text-[var(--muted)]">
-                    <span className="font-bold text-[var(--ink)]">Placeholder avatar</span>
+                  <p className="font-mono text-xs text-muted">
+                    <span className="font-bold text-ink">Placeholder avatar</span>
                     <br />
                     Add a photo in the Django admin.
                   </p>
@@ -158,7 +158,7 @@ export function Hero({ profile }: { profile: Profile }) {
             </div>
 
             <div className="mt-4 flex items-center justify-between gap-2">
-              <span className="font-mono text-xs font-bold uppercase tracking-wider text-[var(--ink)]">
+              <span className="font-mono text-xs font-bold uppercase tracking-wider text-ink">
                 {profile.name}
               </span>
 
@@ -174,7 +174,7 @@ export function Hero({ profile }: { profile: Profile }) {
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="cursor-pointer border-2 border-[var(--border)] bg-[var(--bg)] px-2.5 py-1 font-mono text-[11px] font-bold uppercase transition-colors hover:bg-[var(--accent)] hover:text-[#141414] focus-visible:bg-[var(--accent)] focus-visible:text-[#141414]"
+                className="cursor-pointer border-2 border-border bg-bg px-2.5 py-1 font-mono text-[11px] font-bold uppercase transition-colors hover:bg-accent hover:text-[#141414] focus-visible:bg-accent focus-visible:text-[#141414]"
               >
                 {previewUrl ? "Change preview" : "Preview photo"}
               </button>
@@ -185,7 +185,7 @@ export function Hero({ profile }: { profile: Profile }) {
           <div
             role="img"
             aria-label="Open to work"
-            className="absolute -bottom-5 -right-5 z-20 flex h-24 w-24 items-center justify-center rounded-full border-2 border-[#141414] bg-[var(--accent)] text-[#141414] shadow-[4px_4px_0_0_#141414]"
+            className="absolute -bottom-5 -right-5 z-20 flex h-24 w-24 items-center justify-center rounded-full border-2 border-[#141414] bg-accent text-[#141414] shadow-[4px_4px_0_0_#141414]"
           >
             <svg viewBox="0 0 100 100" aria-hidden="true" className="h-full w-full animate-spin-slow">
               <defs>
@@ -197,7 +197,7 @@ export function Hero({ profile }: { profile: Profile }) {
             </svg>
             <span
               aria-hidden="true"
-              className="absolute h-3 w-3 rounded-full border-2 border-[#141414] bg-[var(--accent-2)]"
+              className="absolute h-3 w-3 rounded-full border-2 border-[#141414] bg-accent-2"
             />
           </div>
         </motion.div>

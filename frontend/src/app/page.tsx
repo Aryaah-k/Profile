@@ -10,14 +10,14 @@ import type { Profile, Project, Skill, Education } from "@/lib/types";
 export const revalidate = 60;
 
 const fallbackProfile: Profile = {
-  name: "Your Name",
+  name: "Arya K",
   headline: "MSc AI & ML Student · Python Full-Stack Developer",
   bio: "I build intelligent, end-to-end products — from data pipelines and ML models to polished web experiences. Currently pursuing an MSc in AI & ML, with a focus on practical machine learning and clean, scalable engineering.\n\nI enjoy turning messy problems into simple, reliable systems.",
-  photo: null,
-  email: "you@example.com",
+  photo: "cloudinary://365414433464992:MOnY7o6L8chwqQbc1qKNSzxnrQM>@knirtvat",
+  email: "aryakannan043@gmail.com",
   location: "India",
-  github_url: "https://github.com/yourname",
-  linkedin_url: "https://linkedin.com/in/yourname",
+  github_url: "https://github.com/Aryaah-k",
+  linkedin_url: "https://www.linkedin.com/in/arya-k-dev",
   twitter_url: "",
   website_url: "",
   resume_url: "",
