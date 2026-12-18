@@ -1,7 +1,7 @@
 # backend/config/settings.py
 from pathlib import Path
 
-import dj_database_url
+
 from decouple import Csv, config
 from django.core.exceptions import ImproperlyConfigured
 
@@ -89,11 +89,11 @@ TEMPLATES = [
 # Database: SQLite locally, Neon Postgres via DATABASE_URL in production
 # ---------------------------------------------------------------------------
 DATABASES = {
-    "default": dj_database_url.config(
-        default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}",
-        conn_max_age=600,
-        conn_health_checks=True,  # recovers from Neon closing idle connections
-    )
+    "default": {
+        "ENGINE": "django.db.backends.sqlite3",
+        "NAME": BASE_DIR / "db.sqlite3",
+    }
+
 }
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
