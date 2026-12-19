@@ -7,7 +7,7 @@ import { KNNDemo } from "@/components/KNNDemo";
 import { Contact } from "@/components/Contact";
 import type { Skill, Education } from "@/lib/types";
 import { profile as fallbackProfile } from "@/lib/profile";
-import { fallbackProjects as projects } from "@/lib/fallbackProjects";
+import { projects } from "@/lib/projects";
 
 export const revalidate = 60;
 

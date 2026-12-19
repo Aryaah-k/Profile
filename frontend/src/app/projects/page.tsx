@@ -2,7 +2,7 @@
 import { ProjectCard } from "@/components/ProjectCard";
 import { Reveal } from "@/components/Reveal";
 import type { Metadata } from "next";
-import { fallbackProjects } from "@/lib/fallbackProjects";
+import { projects } from "@/lib/projects";
 
 export const revalidate = 60;
 
@@ -29,7 +29,7 @@ export default function ProjectsPage() {
         </Reveal>
 
         <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-          {fallbackProjects.map((p, i) => (
+          {projects.map((p, i) => (
             <ProjectCard key={p.slug} project={p} index={i} />
           ))}
         </div>

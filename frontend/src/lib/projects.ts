@@ -1,6 +1,6 @@
 import type { Project } from "./types";
 
-export const fallbackProjects: Project[] = [
+export const projects: Project[] = [
   {
     title: "Hoospital",
     slug: "hoospital",

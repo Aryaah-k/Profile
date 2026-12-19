@@ -2,19 +2,19 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { Reveal } from "@/components/Reveal";
-import { fallbackProjects } from "@/lib/fallbackProjects";
+import { projects } from "@/lib/projects";
 
 export const revalidate = 60;
 
 type Props = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
-  return fallbackProjects.map((p) => ({ slug: p.slug }));
+  return projects.map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const project = fallbackProjects.find((p) => p.slug === slug);
+  const project = projects.find((p) => p.slug === slug);
   if (!project) return { title: "Project" };
   return {
     title: project.title,
@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ProjectDetailPage({ params }: Props) {
   const { slug } = await params;
-  const project = fallbackProjects.find((p) => p.slug === slug);
+  const project = projects.find((p) => p.slug === slug);
   if (!project) notFound();
 
   return (
