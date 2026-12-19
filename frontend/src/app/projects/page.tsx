@@ -1,8 +1,6 @@
 ﻿import Link from "next/link";
-import { getProjects } from "@/lib/api";
 import { ProjectCard } from "@/components/ProjectCard";
 import { Reveal } from "@/components/Reveal";
-import type { Project } from "@/lib/types";
 import type { Metadata } from "next";
 import { fallbackProjects } from "@/lib/fallbackProjects";
 
@@ -13,16 +11,8 @@ export const metadata: Metadata = {
   description: "Selected projects across AI/ML and full-stack development.",
 };
 
-export default async function ProjectsPage() {
-  let projects: Project[] = [];
-  try {
-    projects = await getProjects();
-  } catch {
-    projects = [];
-  }
-
-  const existing = new Set(projects.map((p) => p.slug));
-  const list = [...fallbackProjects.filter((p) => !existing.has(p.slug)), ...projects];
+export default function ProjectsPage() {
+  const list = fallbackProjects;
 
   return (
     <div className="section-pad">

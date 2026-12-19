@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { getProject, getProjects } from "@/lib/api";
 import { Reveal } from "@/components/Reveal";
 import { fallbackProjects } from "@/lib/fallbackProjects";
 
@@ -9,47 +8,28 @@ export const revalidate = 60;
 
 type Props = { params: Promise<{ slug: string }> };
 
-export async function generateStaticParams() {
-  try {
-    const projects = await getProjects();
-    const slugs = (projects.length > 0 ? projects : fallbackProjects).map((p) => ({ slug: p.slug }));
-    return slugs;
-  } catch {
-    return fallbackProjects.map((p) => ({ slug: p.slug }));
-  }
+export function generateStaticParams() {
+  return fallbackProjects.map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  try {
-    const project = await getProject(slug);
-    return {
+  const project = fallbackProjects.find((p) => p.slug === slug);
+  if (!project) return { title: "Project" };
+  return {
+    title: project.title,
+    description: project.short_description || project.description.slice(0, 160),
+    openGraph: {
       title: project.title,
       description: project.short_description || project.description.slice(0, 160),
-      openGraph: {
-        title: project.title,
-        description: project.short_description || project.description.slice(0, 160),
-        images: project.image ? [project.image] : [],
-      },
-    };
-  } catch {
-    const project = fallbackProjects.find((p) => p.slug === slug);
-    if (!project) return { title: "Project" };
-    return {
-      title: project.title,
-      description: project.short_description || project.description.slice(0, 160),
-    };
-  }
+      images: project.image ? [project.image] : [],
+    },
+  };
 }
 
 export default async function ProjectDetailPage({ params }: Props) {
   const { slug } = await params;
-  let project;
-  try {
-    project = await getProject(slug);
-  } catch {
-    project = fallbackProjects.find((p) => p.slug === slug);
-  }
+  const project = fallbackProjects.find((p) => p.slug === slug);
   if (!project) notFound();
 
   return (

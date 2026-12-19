@@ -4,9 +4,9 @@ export const fallbackProjects: Project[] = [
   {
     title: "Hoospital",
     slug: "hoospital",
-    short_description: "Online hospital appointment booking platform.",
+    short_description: "Online appointment booking platform for hospital services.",
     description:
-      "A web app for browsing hospital services and booking appointments online. Built with a clean, patient-friendly flow for scheduling and managing visits.",
+      "Hoospital is an online appointment booking website for hospital services. It lets patients browse available care services and book appointments through a simple, mobile-friendly flow.",
     tech_tags: "Next.js,React,Vercel",
     tech_list: ["Next.js", "React", "Vercel"],
     image: null,

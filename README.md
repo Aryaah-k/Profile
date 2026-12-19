@@ -69,8 +69,8 @@ npm run dev
    - `SECRET_KEY`: long random string
    - `DEBUG`: `False`
    - `ALLOWED_HOSTS`: `<your-app>.onrender.com`
-   - `CORS_ALLOWED_ORIGINS`: `https://arya-profile-beta.vercel.app`
-   - `CSRF_TRUSTED_ORIGINS`: `https://arya-profile-beta.vercel.app`
+   - `CORS_ALLOWED_ORIGINS`: `https://profile-ak-17ee.vercel.app`
+   - `CSRF_TRUSTED_ORIGINS`: `https://profile-ak-17ee.vercel.app`
    - `DATABASE_URL`: your Neon Postgres URL
    - `CLOUDINARY_URL`: your Cloudinary URL
 4. Verify `https://<your-app>.onrender.com/api/health/` returns `{"status": "ok"}`.
@@ -85,7 +85,7 @@ Render's free tier spins down after inactivity (~50s cold start). To keep it war
 2. Set **Root Directory** to `frontend`.
 3. Add Environment Variables:
    - `NEXT_PUBLIC_API_URL`: `https://<your-app>.onrender.com/api`
-   - `NEXT_PUBLIC_SITE_URL`: `https://arya-profile-beta.vercel.app`
+   - `NEXT_PUBLIC_SITE_URL`: `https://profile-ak-17ee.vercel.app`
 4. Deploy.
 
 ### Step F: Connect & Add Your Content
