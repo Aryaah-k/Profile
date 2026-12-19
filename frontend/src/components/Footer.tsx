@@ -23,23 +23,23 @@ export async function Footer() {
         <div>
           <p className="font-display text-2xl">{name}</p>
           <p className="mt-2 font-mono text-sm text-muted">
-            Built with Django + Next.js. <span className="text-accent-2">© {new Date().getFullYear()}</span>
+            Built with Django + Next.js. <span className="text-accent-2">(c) {new Date().getFullYear()}</span>
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-4 font-mono text-sm font-semibold">
           {github && (
             <a href={github} target="_blank" rel="noreferrer noopener" className="hover:underline decoration-accent-2 underline-offset-4">
-              GitHub ?
+              GitHub
             </a>
           )}
           {linkedin && (
             <a href={linkedin} target="_blank" rel="noreferrer noopener" className="hover:underline decoration-accent-2 underline-offset-4">
-              LinkedIn ?
+              LinkedIn
             </a>
           )}
           {email && (
             <a href={`mailto:${email}`} className="hover:underline decoration-accent-2 underline-offset-4">
-              Email ?
+              Email
             </a>
           )}
           <Link href="/#contact" className="hover:underline decoration-accent-2 underline-offset-4">
