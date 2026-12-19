@@ -22,7 +22,7 @@ export function Nav() {
       <div className="container-wrap flex items-center justify-between py-4">
         <Link href="/" className="font-mono text-lg font-bold tracking-tight" aria-label="Home">
           <span className="text-accent-2">&lt;</span>
-          {profileInitials}
+          { profileInitials }
           <span className="text-accent-2"> /&gt;</span>
         </Link>
 
