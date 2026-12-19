@@ -36,7 +36,7 @@ def project(db):
 def test_profile_endpoint_returns_placeholder_when_empty(api_client):
     res = api_client.get("/api/profile/")
     assert res.status_code == 200
-    assert res.data["name"] == "Your Name"
+    assert res.data["name"] == "Arya K"
     assert "headline" in res.data
 
 

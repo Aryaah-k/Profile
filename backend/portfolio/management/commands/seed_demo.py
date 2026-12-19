@@ -12,18 +12,18 @@ class Command(BaseCommand):
             self.stdout.write(self.style.WARNING("Profile already exists, skipping profile seed.")) 
         else:
             Profile.objects.create(
-                name="Your Name",
+                name="Arya K",
                 headline="MSc AI & ML Student · Python Full-Stack Developer",
                 bio=(
                     "I build intelligent, end-to-end products — from data pipelines and ML models "
                     "to polished web experiences. Currently pursuing an MSc in AI & ML, with a focus "
-                    "on practical machine learning and clean, scalable engineering."
+                    "on practical machine learning and clean, scalable engineering.\n\n"
+                    "I enjoy turning messy problems into simple, reliable systems."
                 ),
-                email="you@example.com",
+                email="aryakannan043@gmail.com",
                 location="India",
-                github_url="https://github.com/yourname",
-                linkedin_url="https://linkedin.com/in/yourname",
-                website_url="https://yourname.dev",
+                github_url="https://github.com/Aryaah-k",
+                linkedin_url="https://www.linkedin.com/in/arya-k-dev",
             )
             self.stdout.write(self.style.SUCCESS("Created profile."))
 
@@ -54,7 +54,7 @@ class Command(BaseCommand):
                 "short_description": "Image classifier with a PyTorch backbone and a Django REST API.",
                 "description": "An end-to-end image classification system. Trained a ResNet-based model in PyTorch, exposed inference via a Django REST endpoint, and built a Next.js front-end for real-time predictions.",
                 "tech_tags": "PyTorch,Django,Next.js,SQLite",
-                "github_url": "https://github.com/yourname/visionclassify",
+                "github_url": "https://github.com/Aryaah-k/visionclassify",
                 "demo_url": "",
                 "featured": True,
                 "order": 1,
@@ -64,7 +64,7 @@ class Command(BaseCommand):
                 "short_description": "Real-time sentiment analysis dashboard for social feeds.",
                 "description": "Streams text data, scores sentiment with a fine-tuned transformer, and visualizes trends on a live dashboard. Built with FastAPI, React, and WebSockets.",
                 "tech_tags": "FastAPI,Transformers,React,WebSockets",
-                "github_url": "https://github.com/yourname/sentimentpulse",
+                "github_url": "https://github.com/Aryaah-k/sentimentpulse",
                 "demo_url": "",
                 "featured": True,
                 "order": 2,
@@ -74,7 +74,7 @@ class Command(BaseCommand):
                 "short_description": "A retrieval-augmented Q&A app for personal notes.",
                 "description": "Indexes markdown notes into a vector store and answers questions using a RAG pipeline. Focused on clean chunking, evaluation, and a minimal chat UI.",
                 "tech_tags": "LangChain,Django,Next.js,SQLite",
-                "github_url": "https://github.com/yourname/studybuddy-rag",
+                "github_url": "https://github.com/Aryaah-k/studybuddy-rag",
                 "demo_url": "",
                 "featured": True,
                 "order": 3,
@@ -84,7 +84,7 @@ class Command(BaseCommand):
                 "short_description": "This portfolio - a Django + Next.js app.",
                 "description": "A production-ready personal portfolio with a Django REST backend, a Next.js front-end, SQLite storage, and a clean admin for content management.",
                 "tech_tags": "Django,Next.js,TypeScript,SQLite",
-                "github_url": "https://github.com/yourname/portfolio",
+                "github_url": "https://github.com/Aryaah-k/portfolio",
                 "demo_url": "",
                 "featured": False,
                 "order": 4,
@@ -96,7 +96,7 @@ class Command(BaseCommand):
 
         Education.objects.get_or_create(
             title="MSc in Artificial Intelligence & Machine Learning",
-            institution="Your University",
+            institution="Sree Narayana Guru College (Bharathiar University)",
             defaults={
                 "start_date": date(2024, 8, 1),
                 "end_date": None,
@@ -106,7 +106,7 @@ class Command(BaseCommand):
         )
         Education.objects.get_or_create(
             title="BSc in Computer Science",
-            institution="Your University",
+            institution="Mount Seena College of Arts and Sciences (University of Calicut)",
             defaults={
                 "start_date": date(2020, 8, 1),
                 "end_date": date(2023, 6, 1),

@@ -1,4 +1,5 @@
-﻿from rest_framework import serializers
+﻿from django.conf import settings
+from rest_framework import serializers
 from .models import Profile, Project, Skill, Education
 
 
@@ -14,7 +15,7 @@ class ProfileSerializer(serializers.ModelSerializer):
 
     def get_photo(self, obj):
         if not obj.photo:
-            return None
+            return settings.PROFILE_PHOTO_URL
         request = self.context.get("request")
         url = obj.photo.url
         if request is not None:

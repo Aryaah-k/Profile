@@ -27,11 +27,11 @@ export default async function ProjectsPage() {
           <p className="section-label mb-4">All projects</p>
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <h1 className="font-display text-5xl leading-tight sm:text-6xl">
-              Work &amp; <span className="text-[var(--accent-2)]">experiments.</span>
+              Work &amp; <span className="text-accent-2">experiments.</span>
             </h1>
             <Link href="/#contact" className="brutal-btn self-start">Work with me →</Link>
           </div>
-          <p className="mt-6 max-w-2xl text-lg text-[var(--muted)]">
+          <p className="mt-6 max-w-2xl text-lg text-muted">
             A collection of things I&apos;ve built — from ML systems to full-stack products.
           </p>
         </Reveal>
@@ -44,8 +44,8 @@ export default async function ProjectsPage() {
 
         {projects.length === 0 && (
           <div className="mt-10 brutal-card p-8">
-            <p className="font-mono text-sm text-[var(--muted)]">
-              No projects found. Make sure the Django API is running and seeded (<code className="border border-[var(--border)] px-1">python manage.py seed_demo</code>).
+            <p className="font-mono text-sm text-muted">
+              No projects found. Make sure the Django API is running and seeded (<code className="border border-border px-1">python manage.py seed_demo</code>).
             </p>
           </div>
         )}

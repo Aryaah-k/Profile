@@ -27,6 +27,11 @@ ALLOWED_HOSTS = config(
 # ---------------------------------------------------------------------------
 CLOUDINARY_URL = config("CLOUDINARY_URL", default="")
 
+PROFILE_PHOTO_URL = config(
+    "PROFILE_PHOTO_URL",
+    default="https://res.cloudinary.com/knirtvat/image/upload/v1797563494/portfolio_portrait.jpg",
+)
+
 if not DEBUG and not CLOUDINARY_URL:
     # Without Cloudinary, uploads are written to the Render container's disk
     # and lost on every redeploy.

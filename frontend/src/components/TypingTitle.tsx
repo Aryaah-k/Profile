@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useState } from "react";
 import { useReducedMotion } from "framer-motion";
@@ -43,7 +43,7 @@ export function TypingTitle() {
   return (
     <span aria-label={phrases[phraseIndex]}>
       {text}
-      <span className="ml-0.5 inline-block w-[0.55ch] animate-pulse bg-[var(--accent-2)] align-baseline text-transparent">
+      <span className="ml-0.5 inline-block w-[0.55ch] animate-pulse bg-accent-2 align-baseline text-transparent">
         |
       </span>
     </span>

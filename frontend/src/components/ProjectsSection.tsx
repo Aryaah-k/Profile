@@ -5,14 +5,14 @@ import type { Project } from "@/lib/types";
 
 export function ProjectsSection({ projects }: { projects: Project[] }) {
   return (
-    <section id="projects" className="section-pad border-b-2 border-[var(--border)] scroll-mt-20">
+    <section id="projects" className="section-pad border-b-2 border-border scroll-mt-20">
       <div className="container-wrap">
         <Reveal>
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div>
               <p className="section-label mb-4">Selected work</p>
               <h2 className="font-display text-4xl leading-tight sm:text-5xl">
-                Things I&apos;ve <span className="text-[var(--accent-2)]">shipped.</span>
+                Things I&apos;ve <span className="text-accent-2">shipped.</span>
               </h2>
             </div>
             <Link href="/projects" className="brutal-btn self-start">
@@ -35,8 +35,8 @@ export function ProjectsSection({ projects }: { projects: Project[] }) {
         </div>
 
         {projects.length === 0 && (
-          <p className="mt-8 font-mono text-sm text-[var(--muted)]">
-            No projects yet. Add some in the Django admin or run <code className="bg-[var(--bg-alt)] px-1 border border-[var(--border)]">python manage.py seed_demo</code>.
+          <p className="mt-8 font-mono text-sm text-muted">
+            No projects yet. Add some in the Django admin or run <code className="bg-bg-alt px-1 border border-border">python manage.py seed_demo</code>.
           </p>
         )}
       </div>

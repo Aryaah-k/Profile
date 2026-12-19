@@ -142,17 +142,17 @@ export function KNNDemo() {
   }
 
   return (
-    <section id="demo" className="section-pad border-b-2 border-[var(--border)] bg-[var(--bg-alt)] scroll-mt-20">
+    <section id="demo" className="section-pad border-b-2 border-border bg-bg-alt scroll-mt-20">
       <div className="container-wrap">
         <Reveal>
           <p className="section-label mb-4">Live ML lab</p>
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div>
               <h2 className="font-display text-4xl leading-tight sm:text-5xl">
-                k-NN, <span className="text-[var(--accent-2)]">in your browser.</span>
+                k-NN, <span className="text-accent-2">in your browser.</span>
               </h2>
-              <p className="mt-4 max-w-2xl text-sm text-[var(--muted)]">
-                Click the canvas to add points. The shaded background shows the live decision boundary for <span className="font-bold text-[var(--ink)]">k = {k}</span>. Hover to inspect nearest neighbors.
+              <p className="mt-4 max-w-2xl text-sm text-muted">
+                Click the canvas to add points. The shaded background shows the live decision boundary for <span className="font-bold text-ink">k = {k}</span>. Hover to inspect nearest neighbors.
               </p>
             </div>
           </div>
@@ -160,16 +160,16 @@ export function KNNDemo() {
 
         <Reveal delay={0.1}>
           <div className="mt-10 grid gap-8 lg:grid-cols-[auto_1fr] items-start">
-            <div className="brutal-card p-4 bg-[var(--bg)]">
+            <div className="brutal-card p-4 bg-bg">
               <canvas
                 ref={canvasRef}
                 onClick={handleClick}
                 onMouseMove={(e) => setHover(getCoords(e))}
                 onMouseLeave={() => setHover(null)}
                 aria-label="Interactive k-nearest neighbors classifier canvas. Click to add data points."
-                className="w-full max-w-[520px] aspect-[420/320] cursor-crosshair touch-manipulation border-2 border-[var(--border)] bg-[var(--bg-alt)]"
+                className="w-full max-w-130 aspect-420/320 cursor-crosshair touch-manipulation border-2 border-border bg-bg-alt"
               />
-              <p className="mt-3 font-mono text-xs text-[var(--muted)]">
+              <p className="mt-3 font-mono text-xs text-muted">
                 {hoverResult?.label === null
                   ? "Add points to start classifying."
                   : hover
@@ -180,7 +180,7 @@ export function KNNDemo() {
 
             <div className="space-y-6">
               <div className="brutal-card p-5">
-                <p className="font-mono text-xs font-bold uppercase tracking-widest text-[var(--muted)] mb-3">1. Pick a class to place</p>
+                <p className="font-mono text-xs font-bold uppercase tracking-widest text-muted mb-3">1. Pick a class to place</p>
                 <div className="flex flex-wrap gap-3">
                   <button
                     type="button"
@@ -204,7 +204,7 @@ export function KNNDemo() {
               <div className="brutal-card p-5">
                 <label htmlFor="k-range" className="mb-2 flex items-center justify-between">
                   <span>2. Neighbors (k)</span>
-                  <span className="font-mono text-base text-[var(--accent-2)]">{k}</span>
+                  <span className="font-mono text-base text-accent-2">{k}</span>
                 </label>
                 <input
                   id="k-range"
@@ -214,7 +214,7 @@ export function KNNDemo() {
                   step={2}
                   value={k}
                   onChange={(e) => setK(Number(e.target.value))}
-                  className="p-0 border-0 shadow-none accent-[var(--accent-2)]"
+                  className="p-0 border-0 shadow-none accent-accent-2"
                 />
               </div>
 

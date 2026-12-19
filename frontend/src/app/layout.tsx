@@ -5,6 +5,7 @@ import { ThemeProvider } from "@/components/ThemeProvider";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { CustomCursor } from "@/components/CustomCursor";
+import { metaDescription, profile } from "@/lib/profile";
 
 const body = Space_Grotesk({
   variable: "--font-body",
@@ -29,25 +30,24 @@ const display = DM_Serif_Display({
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
   title: {
-    default: "Your Name — AI & ML Engineer",
-    template: "%s | Your Name",
+    default: `${profile.name} — ${profile.headline}`,
+    template: `%s | ${profile.name}`,
   },
-  description:
-    "MSc AI & ML student and Python full-stack developer building intelligent, end-to-end products.",
+  description: metaDescription,
   keywords: ["AI", "Machine Learning", "Python", "Django", "Next.js", "Full Stack Developer", "Portfolio"],
-  authors: [{ name: "Your Name" }],
+  authors: [{ name: profile.name }],
   openGraph: {
-    title: "Your Name — AI & ML Engineer",
-    description: "MSc AI & ML student and Python full-stack developer building intelligent, end-to-end products.",
+    title: `${profile.name} — ${profile.headline}`,
+    description: metaDescription,
     url: "/",
-    siteName: "Your Name",
+    siteName: profile.name,
     locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Your Name — AI & ML Engineer",
-    description: "MSc AI & ML student and Python full-stack developer building intelligent, end-to-end products.",
+    title: `${profile.name} — ${profile.headline}`,
+    description: metaDescription,
   },
   robots: { index: true, follow: true },
 };

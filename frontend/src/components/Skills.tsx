@@ -23,10 +23,10 @@ export function Skills({ skills }: { skills: Skill[] }) {
   const marqueeItems = skills.length > 0 ? skills : [];
 
   return (
-    <section id="skills" className="border-b-2 border-[var(--border)] bg-[var(--bg-alt)] scroll-mt-20">
+    <section id="skills" className="border-b-2 border-border bg-bg-alt scroll-mt-20">
       {marqueeItems.length > 0 && (
         <div
-          className="overflow-hidden border-b-2 border-[var(--border)] bg-[var(--accent)] py-3 text-[#141414]"
+          className="overflow-hidden border-b-2 border-border bg-accent py-3 text-[#141414]"
           aria-label="Skills ticker"
         >
           <div className="animate-marquee">
@@ -48,7 +48,7 @@ export function Skills({ skills }: { skills: Skill[] }) {
           <Reveal>
             <p className="section-label mb-4">Skills</p>
             <h2 className="font-display text-4xl leading-tight sm:text-5xl max-w-2xl">
-              The tools I use to build things that <span className="text-[var(--accent-2)]">work.</span>
+              The tools I use to build things that <span className="text-accent-2">work.</span>
             </h2>
           </Reveal>
 
@@ -56,8 +56,8 @@ export function Skills({ skills }: { skills: Skill[] }) {
             {grouped.map((group, gi) => (
               <Reveal key={group.key} delay={gi * 0.05}>
                 <div className="brutal-card h-full p-6">
-                  <h3 className="mb-5 font-mono text-sm font-bold uppercase tracking-widest text-[var(--muted)]">
-                    <span className="mr-2 inline-block h-2 w-2 bg-[var(--accent)] align-middle" />
+                  <h3 className="mb-5 font-mono text-sm font-bold uppercase tracking-widest text-muted">
+                    <span className="mr-2 inline-block h-2 w-2 bg-accent align-middle" />
                     {group.label}
                   </h3>
                   <div className="space-y-4">
@@ -65,11 +65,11 @@ export function Skills({ skills }: { skills: Skill[] }) {
                       <div key={s.id}>
                         <div className="mb-1 flex items-baseline justify-between gap-4">
                           <span className="font-semibold text-sm">{s.name}</span>
-                          <span className="font-mono text-xs text-[var(--muted)]">{s.level}%</span>
+                          <span className="font-mono text-xs text-muted">{s.level}%</span>
                         </div>
-                        <div className="h-2 w-full border border-[var(--border)] bg-[var(--bg)]" role="meter" aria-valuenow={s.level} aria-valuemin={0} aria-valuemax={100} aria-label={`${s.name} proficiency`}>
+                        <div className="h-2 w-full border border-border bg-bg" role="meter" aria-valuenow={s.level} aria-valuemin={0} aria-valuemax={100} aria-label={`${s.name} proficiency`}>
                           <div
-                            className="h-full bg-[var(--accent)]"
+                            className="h-full bg-accent"
                             style={{ width: `${s.level}%` }}
                           />
                         </div>

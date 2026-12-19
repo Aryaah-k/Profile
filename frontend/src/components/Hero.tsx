@@ -12,7 +12,7 @@ import type { Profile } from "@/lib/types";
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 const socialLinkClass =
-  "underline decoration-[var(--accent-2)] underline-offset-4 hover:text-[var(--ink)] focus-visible:text-[var(--ink)]";
+  "underline decoration-accent-2 underline-offset-4 hover:text-ink focus-visible:text-ink";
 
 function initialsOf(name: string) {
   return name

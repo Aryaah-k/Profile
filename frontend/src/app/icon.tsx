@@ -1,4 +1,7 @@
-﻿export default function Icon() {
+﻿import { ImageResponse } from "next/og";
+import { profileInitials } from "@/lib/profile";
+
+export default function Icon() {
   return new ImageResponse(
     (
       <div
@@ -15,11 +18,9 @@
           border: "4px solid #141414",
         }}
       >
-        YN
+        {profileInitials}
       </div>
     ),
     { width: 32, height: 32 }
   );
 }
-
-import { ImageResponse } from "next/og";

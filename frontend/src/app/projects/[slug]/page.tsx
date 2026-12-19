@@ -48,7 +48,7 @@ export default async function ProjectDetailPage({ params }: Props) {
     <div className="section-pad">
       <div className="container-wrap">
         <Reveal>
-          <Link href="/projects" className="font-mono text-sm font-bold hover:underline decoration-[var(--accent-2)] underline-offset-4">
+          <Link href="/projects" className="font-mono text-sm font-bold hover:underline decoration-accent-2 underline-offset-4">
             ← Back to projects
           </Link>
         </Reveal>
@@ -57,7 +57,7 @@ export default async function ProjectDetailPage({ params }: Props) {
           <Reveal>
             <p className="section-label mb-4">Project</p>
             <h1 className="font-display text-4xl leading-tight sm:text-6xl">{project.title}</h1>
-            <p className="mt-6 text-lg leading-relaxed text-[var(--muted)] whitespace-pre-line">
+            <p className="mt-6 text-lg leading-relaxed text-muted whitespace-pre-line">
               {project.description}
             </p>
 
@@ -79,27 +79,27 @@ export default async function ProjectDetailPage({ params }: Props) {
                 </a>
               )}
               {!project.github_url && !project.demo_url && (
-                <p className="font-mono text-sm text-[var(--muted)]">Links coming soon.</p>
+                <p className="font-mono text-sm text-muted">Links coming soon.</p>
               )}
             </div>
           </Reveal>
 
           <Reveal delay={0.1}>
             <div className="brutal-card overflow-hidden">
-              <div className="aspect-[4/3] bg-[var(--bg)] border-b-2 border-[var(--border)]">
+              <div className="aspect-4/3 bg-bg border-b-2 border-border">
                 {project.image ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={project.image} alt={`${project.title} preview`} className="h-full w-full object-cover" />
                 ) : (
                   <div className="flex h-full w-full items-center justify-center bg-[repeating-linear-gradient(-45deg,var(--bg),var(--bg)_12px,var(--bg-alt)_12px,var(--bg-alt)_24px)]">
-                    <span className="font-display text-7xl text-[var(--muted)]/30">{project.title.charAt(0)}</span>
+                    <span className="font-display text-7xl text-muted/30">{project.title.charAt(0)}</span>
                   </div>
                 )}
               </div>
-              <div className="p-5 font-mono text-xs text-[var(--muted)] space-y-2">
-                <p><span className="font-bold text-[var(--ink)]">Year:</span> {new Date(project.created_at).getFullYear()}</p>
-                <p><span className="font-bold text-[var(--ink)]">Stack:</span> {project.tech_tags}</p>
-                {project.featured && <p><span className="inline-block bg-[var(--accent)] text-[#141414] px-2 py-0.5 font-bold">FEATURED</span></p>}
+              <div className="p-5 font-mono text-xs text-muted space-y-2">
+                <p><span className="font-bold text-ink">Year:</span> {new Date(project.created_at).getFullYear()}</p>
+                <p><span className="font-bold text-ink">Stack:</span> {project.tech_tags}</p>
+                {project.featured && <p><span className="inline-block bg-accent text-[#141414] px-2 py-0.5 font-bold">FEATURED</span></p>}
               </div>
             </div>
           </Reveal>

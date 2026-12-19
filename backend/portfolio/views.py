@@ -1,3 +1,4 @@
+from django.conf import settings
 from rest_framework import generics
 from rest_framework.response import Response
 from rest_framework.views import APIView
@@ -16,14 +17,19 @@ class ProfileView(APIView):
         profile = Profile.objects.first()
         if not profile:
             return Response({
-                "name": "Your Name",
+                "name": "Arya K",
                 "headline": "MSc AI & ML Student · Python Full-Stack Developer",
-                "bio": "Add your profile from the Django admin to replace this placeholder.",
-                "photo": None,
-                "email": "you@example.com",
-                "location": "",
-                "github_url": "",
-                "linkedin_url": "",
+                "bio": (
+                    "I build intelligent, end-to-end products — from data pipelines and ML models "
+                    "to polished web experiences. Currently pursuing an MSc in AI & ML, with a focus "
+                    "on practical machine learning and clean, scalable engineering.\n\n"
+                    "I enjoy turning messy problems into simple, reliable systems."
+                ),
+                "photo": settings.PROFILE_PHOTO_URL,
+                "email": "aryakannan043@gmail.com",
+                "location": "India",
+                "github_url": "https://github.com/Aryaah-k",
+                "linkedin_url": "https://www.linkedin.com/in/arya-k-dev",
                 "twitter_url": "",
                 "website_url": "",
                 "resume_url": "",

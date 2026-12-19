@@ -18,5 +18,8 @@ node_modules/
 # OS/IDE
 .DS_Store
 Thumbs.db
-.vscode/
 .idea/
+
+# VS Code settings (Tailwind CSS IntelliSense entrypoint)
+.vscode/*
+!.vscode/settings.json

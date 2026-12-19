@@ -1,4 +1,5 @@
 ﻿import { ImageResponse } from "next/og";
+import { profile, profileInitials } from "@/lib/profile";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
@@ -21,14 +22,14 @@ export default function OpengraphImage() {
         }}
       >
         <div style={{ display: "flex", fontSize: 28, fontWeight: 700, letterSpacing: "0.1em" }}>
-          <span style={{ color: "#ff6a3d" }}>&lt;</span>YN<span style={{ color: "#ff6a3d" }}>/&gt;</span>
+          <span style={{ color: "#ff6a3d" }}>&lt;</span>{profileInitials}<span style={{ color: "#ff6a3d" }}>/&gt;</span>
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 84, fontWeight: 800, lineHeight: 1.0, maxWidth: 900 }}>
-            Your Name
+            {profile.name}
           </div>
           <div style={{ fontSize: 36, marginTop: 24, color: "#4a4a4a" }}>
-            MSc AI &amp; ML · Python Full-Stack Developer
+            {profile.headline}
           </div>
         </div>
         <div style={{ display: "flex", gap: 16, alignItems: "center" }}>

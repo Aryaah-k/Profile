@@ -50,13 +50,13 @@ export function Contact({ profile }: { profile: Profile }) {
   }
 
   return (
-    <section id="contact" className="section-pad border-b-2 border-[var(--border)] scroll-mt-20">
+    <section id="contact" className="section-pad border-b-2 border-border scroll-mt-20">
       {toast && (
         <div
           role="status"
           aria-live="polite"
           className={`fixed bottom-6 right-6 z-50 border-2 border-[#141414] px-5 py-3 font-mono text-xs font-bold uppercase shadow-[4px_4px_0_0_#141414] ${
-            toast.type === "success" ? "bg-[var(--accent)] text-[#141414]" : "bg-[var(--accent-2)] text-[#141414]"
+            toast.type === "success" ? "bg-accent text-[#141414]" : "bg-accent-2 text-[#141414]"
           }`}
         >
           {toast.text}
@@ -67,25 +67,25 @@ export function Contact({ profile }: { profile: Profile }) {
         <Reveal>
           <p className="section-label mb-4">Contact</p>
           <h2 className="font-display text-4xl leading-tight sm:text-5xl">
-            Let&apos;s build something <span className="bg-[var(--accent)] px-2 text-[#141414]">smart.</span>
+            Let&apos;s build something <span className="bg-accent px-2 text-[#141414]">smart.</span>
           </h2>
-          <p className="mt-6 text-base text-[var(--muted)] max-w-md">
+          <p className="mt-6 text-base text-muted max-w-md">
             Got a project, a question, or just want to say hi? Drop a message and I&apos;ll get back to you.
           </p>
           <div className="mt-8 space-y-4 font-mono text-sm">
             {profile.email && (
               <p>
-                <span className="text-[var(--muted)]">Email → </span>
-                <a className="font-semibold underline decoration-[var(--accent-2)] underline-offset-4" href={`mailto:${profile.email}`}>{profile.email}</a>
+                <span className="text-muted">Email → </span>
+                <a className="font-semibold underline decoration-accent-2 underline-offset-4" href={`mailto:${profile.email}`}>{profile.email}</a>
               </p>
             )}
             {profile.location && (
-              <p><span className="text-[var(--muted)]">Based in → </span><span className="font-semibold">{profile.location}</span></p>
+              <p><span className="text-muted">Based in → </span><span className="font-semibold">{profile.location}</span></p>
             )}
           </div>
-          <div className="mt-10 brutal-card p-5 bg-[var(--bg-alt)]">
-            <p className="font-mono text-xs font-bold uppercase tracking-widest text-[var(--muted)] mb-2">Tip</p>
-            <p className="text-sm text-[var(--muted)]">I&apos;m especially interested in ML engineering, data products, and thoughtful full-stack work.</p>
+          <div className="mt-10 brutal-card p-5 bg-bg-alt">
+            <p className="font-mono text-xs font-bold uppercase tracking-widest text-muted mb-2">Tip</p>
+            <p className="text-sm text-muted">I&apos;m especially interested in ML engineering, data products, and thoughtful full-stack work.</p>
           </div>
         </Reveal>
 
@@ -138,10 +138,10 @@ export function Contact({ profile }: { profile: Profile }) {
               <button type="submit" className="brutal-btn primary" disabled={status === "loading"}>
                 {status === "loading" ? "Sending..." : "Send message →"}
               </button>
-              <p className="font-mono text-xs text-[var(--muted)]">Replies within a few days.</p>
+              <p className="font-mono text-xs text-muted">Replies within a few days.</p>
             </div>
 
-            <div aria-live="polite" className="min-h-[1.5rem]">
+            <div aria-live="polite" className="min-h-6">
               {status === "success" && (
                 <p className="font-mono text-sm font-semibold text-green-700 dark:text-green-400 border-l-4 border-green-500 pl-3">
                   Message sent. Thanks for reaching out!

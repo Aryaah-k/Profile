@@ -36,6 +36,10 @@ yarn-error.log*
 # vercel
 .vercel
 
+# Tailwind CSS IntelliSense
+!.vscode/
+!.vscode/settings.json
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

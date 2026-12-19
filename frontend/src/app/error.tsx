@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 export default function Error({
   error,
@@ -13,7 +13,7 @@ export default function Error({
         <div className="brutal-card max-w-xl p-8">
           <p className="section-label mb-4">Something went wrong</p>
           <h2 className="font-display text-3xl">Couldn&apos;t load this page.</h2>
-          <p className="mt-3 text-[var(--muted)] font-mono text-sm break-words">
+          <p className="mt-3 text-muted font-mono text-sm wrap-break-word">
             {error.message || "Unexpected error."}
           </p>
           <button onClick={reset} className="brutal-btn primary mt-6">Try again</button>
