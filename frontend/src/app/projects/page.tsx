@@ -4,6 +4,7 @@ import { ProjectCard } from "@/components/ProjectCard";
 import { Reveal } from "@/components/Reveal";
 import type { Project } from "@/lib/types";
 import type { Metadata } from "next";
+import { fallbackProjects } from "@/lib/fallbackProjects";
 
 export const revalidate = 60;
 
@@ -19,6 +20,9 @@ export default async function ProjectsPage() {
   } catch {
     projects = [];
   }
+
+  const existing = new Set(projects.map((p) => p.slug));
+  const list = [...fallbackProjects.filter((p) => !existing.has(p.slug)), ...projects];
 
   return (
     <div className="section-pad">
@@ -37,12 +41,12 @@ export default async function ProjectsPage() {
         </Reveal>
 
         <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-          {projects.map((p, i) => (
+          {list.map((p, i) => (
             <ProjectCard key={p.slug} project={p} index={i} />
           ))}
         </div>
 
-        {projects.length === 0 && (
+        {list.length === 0 && (
           <div className="mt-10 brutal-card p-8">
             <p className="font-mono text-sm text-muted">
               No projects found. Make sure the Django API is running and seeded (<code className="border border-border px-1">python manage.py seed_demo</code>).

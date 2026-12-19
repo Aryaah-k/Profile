@@ -7,6 +7,7 @@ import { KNNDemo } from "@/components/KNNDemo";
 import { Contact } from "@/components/Contact";
 import type { Project, Skill, Education } from "@/lib/types";
 import { profile as fallbackProfile } from "@/lib/profile";
+import { fallbackProjects } from "@/lib/fallbackProjects";
 
 export const revalidate = 60;
 
@@ -26,12 +27,18 @@ export default async function Home() {
     safe(() => getEducation(), [] as Education[]),
   ]);
 
+  const existing = new Set(projects.map((p) => p.slug));
+  const featuredProjects = [
+    ...fallbackProjects.filter((p) => p.featured && !existing.has(p.slug)),
+    ...projects,
+  ];
+
   return (
     <>
       <Hero profile={profile} />
       <About profile={profile} education={education} />
       <Skills skills={skills} />
-      <ProjectsSection projects={projects} />
+      <ProjectsSection projects={featuredProjects} />
       <KNNDemo />
       <Contact profile={profile} />
     </>
