@@ -50,6 +50,16 @@ class Command(BaseCommand):
 
         projects = [
             {
+                "title": "Hoospital",
+                "short_description": "Online hospital appointment booking platform.",
+                "description": "A web app for browsing hospital services and booking appointments online. Built with a clean, patient-friendly flow for scheduling and managing visits.",
+                "tech_tags": "Next.js,React,Vercel",
+                "github_url": "https://github.com/Aryaah-k/hoospital",
+                "demo_url": "https://hoospital.vercel.app/",
+                "featured": True,
+                "order": 1,
+            },
+            {
                 "title": "VisionClassify",
                 "short_description": "Image classifier with a PyTorch backbone and a Django REST API.",
                 "description": "An end-to-end image classification system. Trained a ResNet-based model in PyTorch, exposed inference via a Django REST endpoint, and built a Next.js front-end for real-time predictions.",
@@ -57,7 +67,7 @@ class Command(BaseCommand):
                 "github_url": "https://github.com/Aryaah-k/visionclassify",
                 "demo_url": "",
                 "featured": True,
-                "order": 1,
+                "order": 2,
             },
             {
                 "title": "SentimentPulse",
@@ -67,7 +77,7 @@ class Command(BaseCommand):
                 "github_url": "https://github.com/Aryaah-k/sentimentpulse",
                 "demo_url": "",
                 "featured": True,
-                "order": 2,
+                "order": 3,
             },
             {
                 "title": "StudyBuddy RAG",
@@ -77,7 +87,7 @@ class Command(BaseCommand):
                 "github_url": "https://github.com/Aryaah-k/studybuddy-rag",
                 "demo_url": "",
                 "featured": True,
-                "order": 3,
+                "order": 4,
             },
             {
                 "title": "Portfolio CMS",
@@ -87,7 +97,7 @@ class Command(BaseCommand):
                 "github_url": "https://github.com/Aryaah-k/portfolio",
                 "demo_url": "",
                 "featured": False,
-                "order": 4,
+                "order": 5,
             },
         ]
         for p in projects:
