@@ -23,6 +23,16 @@ export function About({ profile, education }: { profile: Profile; education: Edu
                 ? {profile.email}
               </a>
             )}
+            {profile.github_url && (
+              <a className="brutal-card shadow-none! px-3 py-2 hover:bg-accent hover:text-[#141414]" href={profile.github_url} target="_blank" rel="noreferrer noopener">
+                GitHub
+              </a>
+            )}
+            {profile.linkedin_url && (
+              <a className="brutal-card shadow-none! px-3 py-2 hover:bg-accent hover:text-[#141414]" href={profile.linkedin_url} target="_blank" rel="noreferrer noopener">
+                LinkedIn
+              </a>
+            )}
           </div>
         </Reveal>
 

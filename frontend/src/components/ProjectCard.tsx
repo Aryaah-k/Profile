@@ -37,7 +37,7 @@ function TiltCard({ project, index }: { project: Project; index: number }) {
       className="brutal-card group flex h-full flex-col overflow-hidden"
     >
       <Link href={`/projects/${project.slug}`} className="flex h-full flex-col">
-        <div className="relative aspect-[16/10] overflow-hidden border-b-2 border-border bg-bg">
+        <div className="relative aspect-16/10 overflow-hidden border-b-2 border-border bg-bg">
           {project.image ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img

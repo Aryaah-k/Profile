@@ -75,12 +75,24 @@ export function Contact({ profile }: { profile: Profile }) {
           <div className="mt-8 space-y-4 font-mono text-sm">
             {profile.email && (
               <p>
-                <span className="text-muted">Email → </span>
+                <span className="text-muted">Email �+' </span>
                 <a className="font-semibold underline decoration-accent-2 underline-offset-4" href={`mailto:${profile.email}`}>{profile.email}</a>
               </p>
             )}
+            {profile.github_url && (
+              <p>
+                <span className="text-muted">GitHub �+' </span>
+                <a className="font-semibold underline decoration-accent-2 underline-offset-4" href={profile.github_url} target="_blank" rel="noreferrer noopener">{profile.github_url}</a>
+              </p>
+            )}
+            {profile.linkedin_url && (
+              <p>
+                <span className="text-muted">LinkedIn �+' </span>
+                <a className="font-semibold underline decoration-accent-2 underline-offset-4" href={profile.linkedin_url} target="_blank" rel="noreferrer noopener">{profile.linkedin_url}</a>
+              </p>
+            )}
             {profile.location && (
-              <p><span className="text-muted">Based in → </span><span className="font-semibold">{profile.location}</span></p>
+              <p><span className="text-muted">Based in �+' </span><span className="font-semibold">{profile.location}</span></p>
             )}
           </div>
           <div className="mt-10 brutal-card p-5 bg-bg-alt">
