@@ -15,6 +15,7 @@ const links = [
 export function Nav() {
   const { theme, toggle, mounted } = useTheme();
   const [open, setOpen] = useState(false);
+  const isDark = mounted && theme === "dark";
 
   return (
     <header className="sticky top-0 z-50 border-b-2 border-border bg-(--bg)/95 backdrop-blur">
@@ -33,16 +34,16 @@ export function Nav() {
           <button
             onClick={toggle}
             className="brutal-btn px-3! py-2!"
-            aria-label={mounted && theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+            aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
             title="Toggle theme"
           >
-            {mounted && theme === "dark" ? "?" : "?"}
+            {isDark ? "Light" : "Dark"}
           </button>
         </nav>
 
         <div className="flex items-center gap-2 md:hidden">
           <button onClick={toggle} className="brutal-btn px-3! py-2!" aria-label="Toggle theme">
-            {mounted && theme === "dark" ? "?" : "?"}
+            {isDark ? "Light" : "Dark"}
           </button>
           <button
             className="brutal-btn px-3! py-2!"
@@ -51,7 +52,7 @@ export function Nav() {
             aria-label="Toggle menu"
             onClick={() => setOpen((v) => !v)}
           >
-            {open ? "?" : "?"}
+            {open ? "Close" : "Menu"}
           </button>
         </div>
       </div>
