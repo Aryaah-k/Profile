@@ -18,7 +18,7 @@ export default function Icon() {
           border: "4px solid #141414",
         }}
       >
-        {profileInitials}
+        AK
       </div>
     ),
     { width: 32, height: 32 }
