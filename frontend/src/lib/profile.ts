@@ -14,11 +14,6 @@ export const profile: Profile = {
   resume_url: "",
 };
 
-export const profileInitials = profile.name
-  .split(/\s+/)
-  .map((part) => part[0] ?? "")
-  .join("")
-  .slice(0, 2)
-  .toUpperCase();
+export const profileInitials = "AK";
 
 export const metaDescription = profile.bio.split("\n\n")[0];
