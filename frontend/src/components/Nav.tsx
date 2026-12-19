@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useTheme } from "./ThemeProvider";
-import { profileInitials } from "@/lib/profile";
 
 const links = [
   { href: "/#about", label: "About" },
@@ -19,12 +18,7 @@ export function Nav() {
 
   return (
     <header className="sticky top-0 z-50 border-b-2 border-border bg-(--bg)/95 backdrop-blur">
-      <div className="container-wrap flex items-center justify-between py-4">
-        <Link href="/" className="font-mono text-lg font-bold tracking-tight" aria-label="Home">
-          <span className="text-accent-2">&lt;</span>
-          { profileInitials }
-          <span className="text-accent-2"> /&gt;</span>
-        </Link>
+      <div className="container-wrap flex items-center justify-end py-4">
 
         <nav aria-label="Primary" className="hidden items-center gap-6 md:flex">
           {links.map((l) => (
